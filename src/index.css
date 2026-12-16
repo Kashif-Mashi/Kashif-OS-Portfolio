@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-os-black: #0B0C0E;
+  --color-os-charcoal: #131518;
+  --color-os-surface: #1A1C20;
+  --color-os-elevated: #22252A;
+  --color-os-border: #2B2E35;
+  --color-os-ivory: #F3EFE6;
+  --color-os-offwhite: #DDD7CB;
+  --color-os-muted: #918D84;
+  --color-os-accent: #C85A32;
+  --color-os-accent-hover: #D96B43;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #0B0C0E;
+    color: #F3EFE6;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom subtle scrollbars for desktop windows */
+.os-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.os-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.os-scroll::-webkit-scrollbar-thumb {
+  background: rgba(145, 141, 132, 0.28);
+  border-radius: 3px;
+}
+
+.os-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 90, 50, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
